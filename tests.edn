@@ -1,0 +1,15 @@
+#kaocha/v1
+{:tests [{:id         :core
+          :test-paths ["test"]
+          :ns-patterns ["tributary.(plugins|config|task-configs)-test$"]}
+         {:id         :toolkit
+          :test-paths ["test"]
+          :ns-patterns ["tributary.(codec|data|headers|converters|realm)-test$"]}
+         {:id         :vthread
+          :test-paths ["test"]
+          :ns-patterns ["tributary.vthread.*-test$"]}
+         {:id         :integration
+          :test-paths ["test"]
+          :ns-patterns ["tributary.integration-test$"]}]
+ :plugins [:kaocha.plugin/print-invocations :kaocha.plugin/profiling]
+ :kaocha.plugin.profiling/profiling? false}

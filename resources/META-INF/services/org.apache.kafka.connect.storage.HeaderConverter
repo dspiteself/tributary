@@ -1,0 +1,3 @@
+io.github.dspiteself.tributary.converters.EdnConverter
+io.github.dspiteself.tributary.converters.TransitConverter
+io.github.dspiteself.tributary.converters.ClojureJsonConverter

@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  # delegating-connector is not published yet; build this commit of it
+  DELEGATING_CONNECTOR_REF: 7addb8dbc6a99c8a0d6148e0051e06016f63a610
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: dspiteself/delegating-connector
+          ref: ${{ env.DELEGATING_CONNECTOR_REF }}
+          path: delegating-connector
+      # JDK 25 for the virtual-thread adapter's StructuredTaskScope
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+      - name: Install the Clojure CLI
+        run: |
+          curl -fsSL -o linux-install.sh https://github.com/clojure/brew-install/releases/latest/download/linux-install.sh
+          chmod +x linux-install.sh
+          sudo ./linux-install.sh
+      - name: Install delegating-connector in the local Maven repository
+        working-directory: delegating-connector
+        run: ./gradlew publishToMavenLocal --console=plain
+      - run: clojure -T:build prep-tests
+      - run: clojure -M:kafka:test
